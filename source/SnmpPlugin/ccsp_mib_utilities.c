@@ -1605,6 +1605,7 @@ CcspUtilTraceOid
          }
        
 	pTemp = (char*)(buffer + AnscSizeOfString(buffer));
+	buf_len -= AnscSizeOfString(buffer);
 
 	for( i = 0; i < (int)uLength; i ++)
 	{
@@ -1616,6 +1617,8 @@ CcspUtilTraceOid
                            ERR_CHK(rc);
                            return ;
                         }
+			/* Reduce the buffer length after each update */
+			buf_len -= rc;
 		}
 		else
 		{
@@ -1625,6 +1628,8 @@ CcspUtilTraceOid
                            ERR_CHK(rc);
                            return ;
                         }
+			/* Reduce the buffer length after each update */
+			buf_len -= rc;
 
 		}
 
