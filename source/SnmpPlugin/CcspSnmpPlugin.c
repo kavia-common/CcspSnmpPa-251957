@@ -206,8 +206,13 @@ init_ccsp_snmp_plugin(void)
 	/* close the file handle */
     AnscCloseFile(pFileHandle);
 
-   /*CID: 137497 String not null terminated*/
-    *(pXMLContent + uBufferSize - 1) = '\0';
+   /* CID: 137497 String not null terminated */
+    if (uBufferSize > 0) {
+      *(pXMLContent + uBufferSize - 1) = '\0';
+    } else {
+    // Handle the case when uBufferSize is 0 appropriately, e.g., set the first character to '\0'
+      *pXMLContent = '\0';
+    }
 
 	/* parse the XML file */
 	pBackBuffer = pXMLContent;

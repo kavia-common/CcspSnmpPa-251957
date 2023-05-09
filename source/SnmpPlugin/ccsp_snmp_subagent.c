@@ -233,6 +233,7 @@ main(int argc, char *argv[])
 #if defined(_XF3_PRODUCT_REQ_) || defined(_CBR_PRODUCT_REQ_) || ( (defined(_XB6_PRODUCT_REQ_) || defined (_XB7_PRODUCT_REQ_)) && defined (_COSA_BCM_ARM_))
     char buff[10] = {0};
     int rc = 0;
+    int fd_snmp;
     
     rc = syscfg_get(NULL, "V2Support", buff, 10);
     if (!rc)
@@ -241,11 +242,16 @@ main(int argc, char *argv[])
         snmp_log(LOG_INFO,"Value for V2Support is %s.\n", buff);
         if (0 == strcmp(buff, "true"))
         {
-            if (access("/tmp/snmp_subagent_v2_initialized", F_OK) != 0)
+            /*if (access("/tmp/snmp_subagent_v2_initialized", F_OK) != 0)
             {
                 print_uptime("boot_to_snmp_subagent_v2_uptime",NULL, NULL);
             }
-            creat("/tmp/snmp_subagent_v2_initialized",S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+            creat("/tmp/snmp_subagent_v2_initialized",S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);*/
+	    fd_snmp = open("/tmp/snmp_subagent_v2_initialized", O_CREAT | O_WRONLY | O_APPEND, 644);
+	    if (fd_snmp == -1)
+		print_uptime("boot_to_snmp_subagent_v2_uptime",NULL, NULL);
+	    else
+		close(fd_snmp);
         }
     }
     else
@@ -260,11 +266,16 @@ main(int argc, char *argv[])
         snmp_log(LOG_INFO,"Value for V3Support is %s.\n", buff);
         if (0 == strcmp(buff, "true"))
         {
-            if (access("/tmp/snmp_subagent_v3_initialized", F_OK) != 0)
+            /*if (access("/tmp/snmp_subagent_v3_initialized", F_OK) != 0)
             {
                 print_uptime("boot_to_snmp_subagent_v3_uptime",NULL, NULL);
             }
-            creat("/tmp/snmp_subagent_v3_initialized",S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+            creat("/tmp/snmp_subagent_v3_initialized",S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);*/
+	    fd_snmp = open("/tmp/snmp_subagent_v3_initialized", O_CREAT | O_WRONLY | O_APPEND, 644);
+            if (fd_snmp == -1)
+                print_uptime("boot_to_snmp_subagent_v3_uptime",NULL, NULL);
+            else
+                close(fd_snmp);
         }
     }  
     else
@@ -272,21 +283,32 @@ main(int argc, char *argv[])
         fprintf(stderr, "syscfg get for V3Support failed with errno:%d\n", rc);
     }
 #else
+    int fd_snmp;
     if(2 == instance_number)
     {
-        if (access("/tmp/snmp_subagent_v3_initialized", F_OK) != 0)
+        /*if (access("/tmp/snmp_subagent_v3_initialized", F_OK) != 0)
         {
             print_uptime("boot_to_snmp_subagent_v3_uptime", NULL, NULL);
         }
-        creat("/tmp/snmp_subagent_v3_initialized",S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+        creat("/tmp/snmp_subagent_v3_initialized",S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);*/
+	fd_snmp = open("/tmp/snmp_subagent_v3_initialized", O_CREAT | O_WRONLY | O_APPEND, 644);
+        if (fd_snmp == -1)
+            print_uptime("boot_to_snmp_subagent_v3_uptime",NULL, NULL);
+        else
+            close(fd_snmp);
     }
     else
     {
-        if (access("/tmp/snmp_subagent_v2_initialized", F_OK) != 0)
+        /*if (access("/tmp/snmp_subagent_v2_initialized", F_OK) != 0)
         {
             print_uptime("boot_to_snmp_subagent_v2_uptime", NULL, NULL);
         }
-        creat("/tmp/snmp_subagent_v2_initialized",S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);
+        creat("/tmp/snmp_subagent_v2_initialized",S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);*/
+	fd_snmp = open("/tmp/snmp_subagent_v2_initialized", O_CREAT | O_WRONLY | O_APPEND, 644);
+        if (fd_snmp == -1)
+            print_uptime("boot_to_snmp_subagent_v2_uptime",NULL, NULL);
+        else
+            close(fd_snmp);
     }
 #endif
 

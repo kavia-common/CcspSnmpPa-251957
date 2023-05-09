@@ -888,7 +888,8 @@ for (req = requests; req != NULL; req = req->next)
     vb = req->requestvb;
     subid = vb->name[vb->name_length -2];
     int i;
-    char strval[kMax_FreqIndexValue];
+    // CID 281825 : Uninitialized scalar variable
+    char strval[kMax_FreqIndexValue] = {0};
 
     switch (reqinfo->mode) {
         case MODE_GET:

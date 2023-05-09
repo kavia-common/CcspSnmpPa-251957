@@ -1529,6 +1529,20 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
        if(rc < EOK)
           {
                 ERR_CHK(rc);
+                /* CID 158149 Resource leak */
+                /* free the memory */
+                if(pValueArray != NULL)
+                {
+                  for(i = 0; i < 4; i ++)
+                  {
+                    if(pValueArray[i].parameterName != NULL)
+                      AnscFreeMemory(pValueArray[i].parameterName);
+
+                    if(pValueArray[i].parameterValue != NULL) 
+                      AnscFreeMemory(pValueArray[i].parameterValue);
+                  }
+                  AnscFreeMemory(pValueArray);
+                }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1543,6 +1557,18 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
          if(rc < EOK)
           {
                 ERR_CHK(rc);
+                /* CID 158149 Resource leak */
+                /* free the memory */
+           if(pValueArray != NULL){
+             for(i = 0; i < 4; i ++){
+               if(pValueArray[i].parameterName != NULL)
+                AnscFreeMemory(pValueArray[i].parameterName);
+
+               if(pValueArray[i].parameterValue != NULL) 
+                AnscFreeMemory(pValueArray[i].parameterValue);
+             }
+             AnscFreeMemory(pValueArray);
+            }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1556,6 +1582,20 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
            if(rc < EOK)
           {
                 ERR_CHK(rc);
+                /* CID 158149 Resource leak */
+                /* free the memory */
+                if(pValueArray != NULL)
+                {
+                  for(i = 0; i < 4; i ++)
+                  {
+                    if(pValueArray[i].parameterName != NULL)
+                      AnscFreeMemory(pValueArray[i].parameterName);
+
+                    if(pValueArray[i].parameterValue != NULL) 
+                      AnscFreeMemory(pValueArray[i].parameterValue);
+                  }
+                  AnscFreeMemory(pValueArray);
+                }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1567,6 +1607,20 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
            if(rc < EOK)
           {
                 ERR_CHK(rc);
+                /* CID 158149 Resource leak */
+                /* free the memory */
+                if(pValueArray != NULL)
+                {
+                  for(i = 0; i < 4; i ++)
+                  {
+                    if(pValueArray[i].parameterName != NULL)
+                      AnscFreeMemory(pValueArray[i].parameterName);
+
+                    if(pValueArray[i].parameterValue != NULL) 
+                      AnscFreeMemory(pValueArray[i].parameterValue);
+                  }
+                  AnscFreeMemory(pValueArray);
+                }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1579,6 +1633,20 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
           if(rc < EOK)
           {
                 ERR_CHK(rc);
+                /* CID 158149 Resource leak */
+                /* free the memory */
+                if(pValueArray != NULL)
+                {
+                  for(i = 0; i < 4; i ++)
+                  {
+                    if(pValueArray[i].parameterName != NULL)
+                      AnscFreeMemory(pValueArray[i].parameterName);
+
+                    if(pValueArray[i].parameterValue != NULL) 
+                      AnscFreeMemory(pValueArray[i].parameterValue);
+                  }
+                  AnscFreeMemory(pValueArray);
+                }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1590,6 +1658,20 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
             if(rc < EOK)
           {
                 ERR_CHK(rc);
+                /* CID 158149 Resource leak */
+                /* free the memory */
+                if(pValueArray != NULL)
+                {
+                  for(i = 0; i < 4; i ++)
+                  {
+                    if(pValueArray[i].parameterName != NULL)
+                      AnscFreeMemory(pValueArray[i].parameterName);
+
+                    if(pValueArray[i].parameterValue != NULL) 
+                      AnscFreeMemory(pValueArray[i].parameterValue);
+                  }
+                  AnscFreeMemory(pValueArray);
+                }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1602,6 +1684,20 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
                 if(rc < EOK)
           {
                 ERR_CHK(rc);
+                /* CID 158149 Resource leak */
+                /* free the memory */
+                if(pValueArray != NULL)
+                {
+                  for(i = 0; i < 4; i ++)
+                  {
+                    if(pValueArray[i].parameterName != NULL)
+                      AnscFreeMemory(pValueArray[i].parameterName);
+
+                    if(pValueArray[i].parameterValue != NULL) 
+                      AnscFreeMemory(pValueArray[i].parameterValue);
+                  }
+                  AnscFreeMemory(pValueArray);
+                }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1620,6 +1716,20 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
                                 dstPath,
                                 pValueArray,
                                 4)) {
+       // CID 158149 :  Resource Leak
+       /* free the memory */
+                if(pValueArray != NULL)
+                {
+                  for(i = 0; i < 4; i ++)
+                  {
+                    if(pValueArray[i].parameterName != NULL)
+                      AnscFreeMemory(pValueArray[i].parameterName);
+
+                    if(pValueArray[i].parameterValue != NULL) 
+                      AnscFreeMemory(pValueArray[i].parameterValue);
+                  }
+                  AnscFreeMemory(pValueArray);
+                } 
        return -1;
     }
 
