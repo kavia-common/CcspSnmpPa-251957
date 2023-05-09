@@ -149,10 +149,7 @@ static int iapd_handler(int lastOid, int insNum, iapd_t *pIapd)
             pIapd->prefix_length = atoi(pLen);
         }
     }else if (lastOid == IAPD_PREFIXVALUE_SUBID) {
-        if(prefix!=NULL)
-        {
-           len = strlen(prefix);
-        } 
+        len = strlen(prefix);
         if(!len)
         {  
           return FALSE;
@@ -678,8 +675,11 @@ int getInterface(PCCSP_TABLE_ENTRY pEntry, char *interface)
         ERR_CHK(rc);
         return -1;
      }
-    
-    get_dm_value(dmStr, interface, 50);
+    // CID 282095  : Unchecked return value
+    if(get_dm_value(dmStr, interface, 50))
+    {
+        return -1;
+    }
 	if(strstr(interface,"WiFi")) {
 		index = interface[strlen(interface)-1];
 		iface = index - '0';
@@ -895,8 +895,11 @@ int doSnmpGet
         CcspTraceError(("%s: failed to get param type\n", __func__));
         return 1;
     }
-
-    get_dm_value(paramName, dmValue, sizeof(dmValue));
+    // CID 282095 : Unchecked return value
+    if(get_dm_value(paramName, dmValue, sizeof(dmValue)))
+    {
+        return 1;
+    }
 
     switch (type)
     {

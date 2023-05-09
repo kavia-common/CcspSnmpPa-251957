@@ -1529,6 +1529,10 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
        if(rc < EOK)
           {
                 ERR_CHK(rc);
+		/* CID 158149 Resource leak */
+		if(pValueArray != NULL){
+	            AnscFreeMemory(pValueArray);
+		}
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1543,6 +1547,10 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
          if(rc < EOK)
           {
                 ERR_CHK(rc);
+		/* CID 158149 Resource leak */
+		if(pValueArray != NULL){
+                    AnscFreeMemory(pValueArray);
+                }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1556,6 +1564,10 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
            if(rc < EOK)
           {
                 ERR_CHK(rc);
+		/* CID 158149 Resource leak */
+                if(pValueArray != NULL){
+                    AnscFreeMemory(pValueArray);
+                }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1567,6 +1579,10 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
            if(rc < EOK)
           {
                 ERR_CHK(rc);
+		/* CID 158149 Resource leak */
+                if(pValueArray != NULL){
+                    AnscFreeMemory(pValueArray);
+                }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1579,6 +1595,10 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
           if(rc < EOK)
           {
                 ERR_CHK(rc);
+		/* CID 158149 Resource leak */
+                if(pValueArray != NULL){
+                    AnscFreeMemory(pValueArray);
+                }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1590,6 +1610,10 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
             if(rc < EOK)
           {
                 ERR_CHK(rc);
+		/* CID 158149 Resource leak */
+                if(pValueArray != NULL){
+                    AnscFreeMemory(pValueArray);
+                }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1602,6 +1626,10 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
                 if(rc < EOK)
           {
                 ERR_CHK(rc);
+		/* CID 158149 Resource leak */
+                if(pValueArray != NULL){
+                    AnscFreeMemory(pValueArray);
+                }
                 return SNMP_ERR_RESOURCEUNAVAILABLE;
            }
 
@@ -1620,6 +1648,10 @@ commit_trusted_user_entry(struct trusted_user_entry *pUserEntry, const char *ip)
                                 dstPath,
                                 pValueArray,
                                 4)) {
+       // CID 158149 :  Resource Leak
+       if(pValueArray != NULL){
+           AnscFreeMemory(pValueArray);
+       } 
        return -1;
     }
 

@@ -690,15 +690,19 @@ netsnmp_request_info* req;
     case MODE_SET_RESERVE1:
         /* sanity check */
         /*TODO CID: 65239 Structurally dead code - due to break*/
-        for (req = requests; req != NULL; req = req->next)
-        {
-            ret = netsnmp_check_vb_type(req->requestvb, ASN_INTEGER);
-            if (ret != SNMP_ERR_NOERROR)
-                netsnmp_set_request_error(reqinfo, req, ret);
-            req->processed = 1;     /* request->processed will be reset in every step by netsnmp_call_handlers */
-            break;
+        //for (req = requests; req != NULL; req = req->next)
+        //{
+	    req = requests;
+	    if ( req != NULL )
+            {
+                ret = netsnmp_check_vb_type(req->requestvb, ASN_INTEGER);
+                if (ret != SNMP_ERR_NOERROR)
+                    netsnmp_set_request_error(reqinfo, req, ret);
+                req->processed = 1;     /* request->processed will be reset in every step by netsnmp_call_handlers */
+	    }
+            //break;
             
-        }
+        //}
         break;
 
     case MODE_SET_RESERVE2:
@@ -1825,7 +1829,8 @@ ret:
      /* Coverity Fix CID : 135290 RESOURCE_LEAK */ 
       if(pEntry)
         AnscFreeMemory(pEntry); 
-
+    // CID : 275372 Resource leak  
+    netsnmp_tdata_delete_row(row);
     return status;
 }
 /* saRgDot11BssTable custom cache handler end */
@@ -3833,7 +3838,8 @@ handleDot11WpaTable(
                             (entry->IndexValue[0].Value.uValue == 14))
                     {
                         syscfg_get( NULL, "SNMPPSWDCTRLFLAG", buf, sizeof(buf));
-                        if( buf != NULL )
+			// CID 60053 : Array compared against NULL
+                        if( buf[0] != '\0' )
                         {
                             // if SNMPPSWDCTRLFLAG == false, Set is not allowed
                              rc =strcmp_s( "false",strlen("false"),buf,&ind);
@@ -3884,7 +3890,8 @@ handleDot11WpaTable(
                             (entry->IndexValue[0].Value.uValue == 14))
                     {
                         syscfg_get( NULL, "SNMPPSWDCTRLFLAG", buf, sizeof(buf));
-                        if( buf != NULL )
+			// CID 60053 : Array compared against NULL
+                        if( buf[0] != '\0' )
                         {
                             // if SNMPPSWDCTRLFLAG == false, Set is not allowed
                             rc =strcmp_s( "false",strlen("false"),buf,&ind);
