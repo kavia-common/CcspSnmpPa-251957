@@ -675,16 +675,12 @@ CcspUtilParseOidValueString
         AnscFreeMemory(pTokenEnumCode  );
     }
 
-    if ( pTokenChainEnums )
-    {
-        AnscTcFree((ANSC_HANDLE)pTokenChainEnums);
-    }
+    AnscTcFree((ANSC_HANDLE)pTokenChainEnums);
 
 	*pSize = uSize;
 
 	return TRUE;
 }
-
 /**********************************************************************
 
     prototype:

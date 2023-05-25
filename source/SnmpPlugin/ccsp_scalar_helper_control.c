@@ -379,7 +379,6 @@ CcspScalarHelperRegisterMibHandler
     
     PSINGLE_LINK_ENTRY entry; 
     PCCSP_MIB_VALUE scalar;
-
     /* create common cache */
     mibHandler = netsnmp_cache_handler_get(NULL);
     if (mibHandler) 
@@ -432,14 +431,16 @@ CcspScalarHelperRegisterMibHandler
 
         AnscTraceInfo(("  MinOid = %lu, MaxOid = %lu\n", pThisObject->uMinOid, pThisObject->uMaxOid));
 
-        netsnmp_inject_handler
+        if(mibHandler)
+        {
+            netsnmp_inject_handler
                 (
                  reginfo_stats,
                  mibHandler
                 );
 
-        AnscTraceInfo(("Register Cache handler successfully.\n"));
+            AnscTraceInfo(("Register Cache handler successfully.\n"));
+        }
         
     }
 }
-
