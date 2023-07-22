@@ -915,7 +915,7 @@ tableGroupGetCosaValues
 
 		for( j= 0; j < nCacheMibCount; j ++)
 		{
-			if( pValue->parameterName != NULL && AnscEqualString(pValue->parameterName, CacheDMName[j], TRUE))
+			if ((pValue->parameterName != NULL) && (strcmp(pValue->parameterName, CacheDMName[j]) == 0))
 			{
 				pMibValue = CcspUtilLookforMibValueObjWithOid(&pEntry->MibValueQueue, CacheMibOid[j]);
 				pMibMap   = CcspUtilLookforMibMapWithOid(&pThisObject->MibObjQueue, CacheMibOid[j]);
