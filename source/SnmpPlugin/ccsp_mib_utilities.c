@@ -662,11 +662,6 @@ CcspUtilParseOidValueString
         /* CID: 52963 Dereference null return value*/
         if (!pTokenEnumCode)
         {
-	    /* CID: 160777 Resource leak */
-            if ( pTokenChainEnums )
-            {
-                AnscTcFree((ANSC_HANDLE)pTokenChainEnums);
-            }
 	    return FALSE;
         }
 		pArray[uSize] = _ansc_atoi(pTokenEnumCode->Name);
@@ -1529,14 +1524,7 @@ CcspUtilParseEnumString
         pTokenEnumCode   = AnscTcUnlinkToken(pTokenChainEnums);
         /* CID:57262 Dereference null return value*/
         if (!pTokenEnumString || !pTokenEnumCode)
-        {
-             /* CID:160775 Resource leak */
-             if ( pTokenChainEnums )
-             {
-                 AnscTcFree((ANSC_HANDLE)pTokenChainEnums);
-             }
              return FALSE;
-	}
 
         while ( pTokenEnumString->Name[ulCharOffset] == ' ' ||  pTokenEnumString->Name[ulCharOffset] == ',')
         {
@@ -2033,10 +2021,6 @@ CcspUtilDMFilterToNamespace
 	parameterValStruct_t**          paramValues	 = NULL;
 	char*							pReqName     = NULL;
         errno_t         rc   = -1;
-	// CID 158889 : Branch past Initialization
-	int pName_length = 0;
-	int pVal_len = 0;
-
 
 	if( pStr == NULL)
 	{
@@ -2106,10 +2090,9 @@ CcspUtilDMFilterToNamespace
 	}
 
 	/* check all the instances and find the first one with the type and value */
-        pName_length = sizeof(pName1);
-        pVal_len = sizeof(pValue);
-	// CID 160776 : Logically dead code
-	for( i = 0; i < insCount; i ++)
+        int pName_length = sizeof(pName1);
+        int pVal_len = sizeof(pValue);
+	for( i = 0; i < insNumber; i ++)
 	{
 		size = 0;
 
@@ -2574,9 +2557,7 @@ CcspUtilDMValueToMIB
 					pBuff[7] = (u_char)0;
 
 					pMibValue->Value.puBuffer = (u_char*)AnscAllocateMemory(8);
-                                        // CID 63237 : NULL_RETURNS
-                                        if(pMibValue->Value.puBuffer)
-					    AnscCopyMemory(pMibValue->Value.puBuffer, pBuff, 8);
+					AnscCopyMemory(pMibValue->Value.puBuffer, pBuff, 8);
 					pMibValue->uSize = 8;
 
 					/* free the memory */
@@ -2666,9 +2647,7 @@ CcspUtilDMValueToMIB
 			pBuff[7] = (u_char)0;
 
 			pMibValue->Value.puBuffer = (u_char*)AnscAllocateMemory(8);
-                        // CID 63237 : NULL_RETURNS
-                        if(pMibValue->Value.puBuffer)
-			    AnscCopyMemory(pMibValue->Value.puBuffer, pBuff, 8);
+			AnscCopyMemory(pMibValue->Value.puBuffer, pBuff, 8);
 
 			/* free the memory */
 			AnscFreeMemory(pTime);
