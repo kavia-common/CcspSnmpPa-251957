@@ -247,11 +247,17 @@ main(int argc, char *argv[])
                 print_uptime("boot_to_snmp_subagent_v2_uptime",NULL, NULL);
             }
             creat("/tmp/snmp_subagent_v2_initialized",S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);*/
-	    fd_snmp = open("/tmp/snmp_subagent_v2_initialized", O_CREAT | O_WRONLY | O_APPEND, 644);
-	    if (fd_snmp == -1)
-		print_uptime("boot_to_snmp_subagent_v2_uptime",NULL, NULL);
-	    else
-		close(fd_snmp);
+
+            fd_snmp = open("/tmp/snmp_subagent_v2_initialized", O_CREAT | O_WRONLY | O_APPEND, 644);
+            if (fd_snmp < 0)
+            {
+                fprintf(stderr, "Failed to open /tmp/snmp_subagent_v2_initialized\n");
+            }
+            else
+            {
+                print_uptime("boot_to_snmp_subagent_v2_uptime",NULL, NULL);
+                close(fd_snmp);
+            }
         }
     }
     else
@@ -271,11 +277,17 @@ main(int argc, char *argv[])
                 print_uptime("boot_to_snmp_subagent_v3_uptime",NULL, NULL);
             }
             creat("/tmp/snmp_subagent_v3_initialized",S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);*/
-	    fd_snmp = open("/tmp/snmp_subagent_v3_initialized", O_CREAT | O_WRONLY | O_APPEND, 644);
-            if (fd_snmp == -1)
-                print_uptime("boot_to_snmp_subagent_v3_uptime",NULL, NULL);
+
+            fd_snmp = open("/tmp/snmp_subagent_v3_initialized", O_CREAT | O_WRONLY | O_APPEND, 644);
+            if (fd_snmp < 0)
+            {
+                fprintf(stderr, "Failed to open /tmp/snmp_subagent_v3_initialized\n");
+            }
             else
+            {
+                print_uptime("boot_to_snmp_subagent_v3_uptime",NULL, NULL);
                 close(fd_snmp);
+            }
         }
     }  
     else
@@ -291,11 +303,17 @@ main(int argc, char *argv[])
             print_uptime("boot_to_snmp_subagent_v3_uptime", NULL, NULL);
         }
         creat("/tmp/snmp_subagent_v3_initialized",S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);*/
-	fd_snmp = open("/tmp/snmp_subagent_v3_initialized", O_CREAT | O_WRONLY | O_APPEND, 644);
-        if (fd_snmp == -1)
-            print_uptime("boot_to_snmp_subagent_v3_uptime",NULL, NULL);
+
+        fd_snmp = open("/tmp/snmp_subagent_v3_initialized", O_CREAT | O_WRONLY | O_APPEND, 644);
+        if (fd_snmp < 0)
+        {
+            fprintf(stderr, "Failed to open /tmp/snmp_subagent_v3_initialized\n");
+        }
         else
+        {
+            print_uptime("boot_to_snmp_subagent_v3_uptime",NULL, NULL);
             close(fd_snmp);
+        }
     }
     else
     {
@@ -304,11 +322,17 @@ main(int argc, char *argv[])
             print_uptime("boot_to_snmp_subagent_v2_uptime", NULL, NULL);
         }
         creat("/tmp/snmp_subagent_v2_initialized",S_IRUSR | S_IWUSR | S_IRGRP | S_IROTH);*/
-	fd_snmp = open("/tmp/snmp_subagent_v2_initialized", O_CREAT | O_WRONLY | O_APPEND, 644);
-        if (fd_snmp == -1)
-            print_uptime("boot_to_snmp_subagent_v2_uptime",NULL, NULL);
+
+        fd_snmp = open("/tmp/snmp_subagent_v2_initialized", O_CREAT | O_WRONLY | O_APPEND, 644);
+        if (fd_snmp < 0)
+        {
+            fprintf(stderr, "Failed to open /tmp/snmp_subagent_v2_initialized\n");
+        }
         else
+        {
+            print_uptime("boot_to_snmp_subagent_v2_uptime",NULL, NULL);
             close(fd_snmp);
+        }
     }
 #endif
 
