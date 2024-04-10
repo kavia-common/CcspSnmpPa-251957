@@ -836,7 +836,9 @@ rdkbRgDot11BssSecurityMode OBJECT-TYPE
         wpa2Enterprise(5),
         --radiusWep(6)
         wpaWpa2Psk(7),
-        wpaWpa2Enterprise(8)
+        wpaWpa2Enterprise(8),
+        wpa3Psk(9),
+        wpa2Wpa3Psk(10)
         }
     MAX-ACCESS  read-write
     STATUS      current
