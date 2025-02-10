@@ -58,6 +58,10 @@
 #define SNMP_V3_PID_PATH    "/var/tmp/snmp_subagent_v3.pid"
 #define DEF_MASTER_INSTANCE 1
 
+#include <stdbool.h>
+#include "cap.h"
+static cap_user appcaps;
+
 static int keep_running;
 static char *xagent_addr = DEF_MASTER_ADDR;
 static char *debug_pat = NULL;
@@ -134,6 +138,33 @@ void parse_arg(int argc, char *argv[])
         xagent_addr = DEF_MASTER_ADDR;
 
     return;
+}
+
+int drop_root()
+{
+    bool ret = false;
+    int retval = 0;
+    ret = isBlocklisted();
+    if(ret)
+    {
+        snmp_log(LOG_ERR, "NonRoot feature is disabled\n");
+    }
+    else
+    {
+    snmp_log(LOG_INFO, "NonRoot feature is enabled, dropping root privileges for snmp_subagent process\n");
+    appcaps.caps = NULL;
+    appcaps.user_name = NULL;
+
+    if(init_capability() != NULL) {
+        if(drop_root_caps(&appcaps) != -1) {
+            if(update_process_caps(&appcaps) != -1) {
+                read_capability(&appcaps);
+                retval = 1;
+              }
+           }
+        }
+     }
+     return retval;
 }
 
 int
@@ -230,6 +261,11 @@ main(int argc, char *argv[])
     snmp_log(LOG_INFO,"%s is up and running.\n", AGNT_NAME);
     openCommonSyseventConnection();
     sysevent_set(commonSyseventFd, commonSyseventToken, "snmp_subagent-status","started",0);
+
+    if(!drop_root()) {
+        snmp_log(LOG_ERR,"drop_root method failed!\n");
+    }
+
 #if defined(_XF3_PRODUCT_REQ_) || defined(_CBR_PRODUCT_REQ_) || ( (defined(_XB6_PRODUCT_REQ_) || defined (_XB7_PRODUCT_REQ_)) && defined (_COSA_BCM_ARM_))
     char buff[10] = {0};
     int rc = 0;
