@@ -38,6 +38,7 @@
 #include "cosa_api.h"
 #include "safec_lib_common.h"
 #include "dslh_definitions_database.h"
+#include "secure_wrapper.h"
 
 /* Cosa specific stuff */
 #ifdef _COSA_SIM_
@@ -196,6 +197,12 @@ BOOL Cosa_SetParamValuesNoCommit
     {
         CcspTraceInfo(("RDKB_SNMP : SNMP SET called for param '%s' with value '%s'\n",val->parameterName,val->parameterValue)); 
     }
+
+    if(strcmp(val->parameterName, "Device.DeviceInfo.X_RDKCENTRAL-COM_FirmwareDownloadAndFactoryReset") == 0)
+    {
+        v_secure_system("touch /tmp/snmpFWFR");
+    }
+
     iStatus = CcspBaseIf_setParameterValues
 				(
 					bus_handle, 
