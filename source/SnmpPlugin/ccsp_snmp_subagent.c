@@ -142,15 +142,7 @@ void parse_arg(int argc, char *argv[])
 
 int drop_root()
 {
-    bool ret = false;
     int retval = 0;
-    ret = isBlocklisted();
-    if(ret)
-    {
-        snmp_log(LOG_ERR, "NonRoot feature is disabled\n");
-    }
-    else
-    {
     snmp_log(LOG_INFO, "NonRoot feature is enabled, dropping root privileges for snmp_subagent process\n");
     appcaps.caps = NULL;
     appcaps.user_name = NULL;
@@ -160,11 +152,10 @@ int drop_root()
             if(update_process_caps(&appcaps) != -1) {
                 read_capability(&appcaps);
                 retval = 1;
-              }
-           }
+            } 
         }
-     }
-     return retval;
+    }
+    return retval;
 }
 
 int
